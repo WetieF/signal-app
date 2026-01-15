@@ -75,10 +75,4 @@ export class NavigationService {
     this.router.navigate([newPage]);
     // Sobald das passiert, reagiert das computed Signal automatisch!
   }
-
-
-
-  // -----------------------------------------
-
-
 }
