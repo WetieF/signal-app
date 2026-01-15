@@ -1,0 +1,56 @@
+styles: [`
+  .header-icon { 
+        height: 30px; 
+        vertical-align: middle; 
+        margin-right: 10px; 
+    }
+  .active { 
+         background: #007bff; 
+         color: white; 
+   }
+   nav { 
+         margin-bottom: 20px; display: flex;
+         gap: 10px;
+         background-color: black; /* Heller Hintergrund für die Nav-Leiste */
+         padding: 15px;
+         border-radius: 8px;
+       }
+   button { 
+        padding: 10px 50px;
+        border: none;
+        background: transparent; /* Standardmäßig kein Hintergrund */
+        cursor: pointer;
+        border-radius: 6px;
+        transition: all 0.3s ease;
+        font-weight: 500;
+        color: white; 
+   }
+  `]
+
+
+
+
+  /* template: `
+    <header>
+      <!-- <h1>Mein App - Bereich: {{ navService.activePage() }}</h1> -->
+       <!-- <h1>Mein App - Bereich: {{ navService.activePageSignal() }}</h1> -->
+       <div style="display: flex; align-items: center; gap: 500px;">
+       <img [src]="'assets/' + navService.pageDisplayInfo().iconFileName" 
+       [alt]="'Icon für ' + navService.pageDisplayInfo().title" 
+       class="header-icon">
+          <h1>Mein App - {{ navService.pageDisplayInfo().title }}</h1>
+       </div>
+  
+      <p>{{ navService.pageDisplayInfo().description }}</p>
+
+      <nav>
+        <button [routerLink]="pages.NEUIGKEITEN" routerLinkActive="active">News</button>
+        <button [routerLink]="pages.EINSTELLUNGEN" routerLinkActive="active">Settings</button>
+        <button [routerLink]="pages.PROFIL" routerLinkActive="active">Profils</button>
+      </nav>
+    </header>
+
+    <main>
+      <router-outlet />
+    </main>
+  `, */

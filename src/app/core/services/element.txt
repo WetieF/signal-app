@@ -1,0 +1,76 @@
+ private router = inject(Router);
+
+  // Wandelt Router-Events in ein Signal um
+  private currentUrl = toSignal(
+    this.router.events.pipe(
+      filter(e => e instanceof NavigationEnd),
+      map(e => (e as NavigationEnd).urlAfterRedirects)
+    )
+  );
+
+  // Das computed Signal leitet das Enum aus der URL ab
+  public activePage = computed(() => {
+    // 1. Wir holen den aktuellen Wert der URL
+    const url = this.currentUrl();
+
+    // 2. Wir prüfen: Steht im Text das Wort aus unserem Enum?
+    if (url?.includes(PageNavigationEnum.EINSTELLUNGEN)) {
+      return PageNavigationEnum.EINSTELLUNGEN; // Rückgabe: 'einstellungen'
+    }
+
+    // 3. Standardwert, falls nichts anderes passt
+    return PageNavigationEnum.NEUIGKEITEN; // Rückgabe: 'neuigkeiten'
+  });
+
+
+
+-------------------------------------------
+
+
+// 1. Router injizieren (falls du ihn später für Redirects o.ä. brauchst)
+  private router = inject(Router);
+
+  // 2. Das private beschreibbare Signal (Der interne Status)
+  private activePageSubject = signal<PageNavigationEnum>(PageNavigationEnum.NEUIGKEITEN);
+
+  // 3. Das öffentliche Read-only Signal (Das computed Signal)
+  // Es "beobachtet" das Subject. Wenn Subject sich ändert, ändert sich auch dieses Signal.
+  public activePageSignal = computed(() => this.activePageSubject());
+
+  // 4. Methode zum Ändern des Status
+  navigateTo(newPage: PageNavigationEnum) {
+    console.log(`Navigiere zu: ${newPage}`);
+
+    // Hier könntest du zusätzlich den echten Router nutzen:
+    // this.router.navigate([newPage]); 
+
+    this.activePageSubject.set(newPage);
+  }
+
+  -------------------------------------------------------
+
+
+
+  private router = inject(Router);
+
+  // Wandelt Router-Events in ein Signal um
+  private currentUrl = toSignal(
+    this.router.events.pipe(
+      filter(e => e instanceof NavigationEnd),
+      map(e => (e as NavigationEnd).urlAfterRedirects)
+    )
+  );
+
+  // Das computed Signal leitet das Enum aus der URL ab
+  public activePage = computed(() => {
+    // 1. Wir holen den aktuellen Wert der URL
+    const url = this.currentUrl();
+
+    // 2. Wir prüfen: Steht im Text das Wort aus unserem Enum?
+    if (url?.includes(PageNavigationEnum.EINSTELLUNGEN)) {
+      return PageNavigationEnum.EINSTELLUNGEN; // Rückgabe: 'einstellungen'
+    }
+
+    // 3. Standardwert, falls nichts anderes passt
+    return PageNavigationEnum.NEUIGKEITEN; // Rückgabe: 'neuigkeiten'
+  });
